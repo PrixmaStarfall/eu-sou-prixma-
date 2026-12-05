@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prixma Starfall – Animação 2D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2FF;--fg:#1E1B4B;--muted:#5B5790;--star:#E8A600;--ball:#FF5E6C;--frame:#E4E0FA;--line:#1E1B4B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14123A;--fg:#EDEBFF;--muted:#A9A4DE;--star:#FFD65A;--ball:#FF7A85;--frame:#201D52;--line:#EDEBFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14123A;--fg:#EDEBFF;--muted:#A9A4DE;--star:#FFD65A;--ball:#FF7A85;--frame:#201D52;--line:#EDEBFF;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:600}
+nav a{text-decoration:none;margin-left:20px}
+nav a:hover{text-decoration:underline}
+.hero{padding:40px 0 72px}
+h1{font-size:clamp(3rem,11vw,7rem);line-height:.95;font-weight:800;letter-spacing:-.03em;margin:0 0 20px}
+.lead{font-size:1.25rem;max-width:34ch;color:var(--muted);margin:0 0 28px}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--ball);color:#fff}
+.stage{position:relative;height:200px;margin-top:56px;border-bottom:3px solid var(--line)}
+.ball{position:absolute;left:12%;bottom:0;width:64px;height:64px;border-radius:50%;background:var(--ball);transform-origin:50% 100%;animation:bounce 1.1s cubic-bezier(.3,0,.7,1) infinite}
+.shadow{position:absolute;left:12%;bottom:-8px;width:64px;height:8px;border-radius:50%;background:var(--line);opacity:.25;animation:sh 1.1s cubic-bezier(.3,0,.7,1) infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.25,.75)}12%{transform:translateY(-10px) scale(.9,1.15)}50%{transform:translateY(-130px) scale(.95,1.1)}88%{transform:translateY(-10px) scale(.9,1.15)}}
+@keyframes sh{0%,100%{transform:scaleX(1.2);opacity:.35}50%{transform:scaleX(.5);opacity:.12}}
+section{padding:64px 0}
+h2{font-size:2rem;margin:0 0 28px;letter-spacing:-.02em}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:3px solid var(--line)}
+.frame{padding:20px;background:var(--frame);border-right:3px solid var(--line);min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.frame:last-child{border-right:0}
+@media(max-width:700px){.frame{border-right:0;border-bottom:3px solid var(--line)}.frame:last-child{border-bottom:0}}
+.frame h3{margin:0 0 4px;font-size:1.2rem}
+.frame p{margin:0;color:var(--muted);font-size:.95rem}
+.about{display:grid;gap:24px;max-width:60ch;font-size:1.15rem}
+.about p{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tools span{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;font-size:.95rem}
+footer{padding:64px 0 48px;border-top:3px solid var(--line)}
+footer h2{font-size:clamp(1.8rem,6vw,3.2rem)}
+.star{color:var(--star)}
+@media(prefers-reduced-motion:reduce){.ball,.shadow{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <span>Prixma Starfall <span class="star" aria-hidden="true">★</span></span>
+    <span><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></span>
+  </nav>
+
+  <header class="hero">
+    <h1>Prixma<br>Starfall</h1>
+    <p class="lead">Animador 2D em formação. Eu dou vida a personagens, um quadro de cada vez.</p>
+    <a class="btn" href="#contato">Fale comigo</a>
+    <div class="stage" role="img" aria-label="Uma bola vermelha quicando, exemplo de squash and stretch">
+      <div class="shadow"></div><div class="ball"></div>
+    </div>
+  </header>
+
+  <section id="trabalhos">
+    <h2>Trabalhos</h2>
+    <div class="strip">
+      <div class="frame"><h3>Bola quicando</h3><p>Exercício de squash and stretch e timing.</p></div>
+      <div class="frame"><h3>Ciclo de caminhada</h3><p>Em produção. Em breve aqui.</p></div>
+      <div class="frame"><h3>Primeiro curta</h3><p>Em planejamento.</p></div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <div class="about">
+      <p>Sou o Prixma, do Rio de Janeiro. Estou aprendendo animação 2D e construindo meu portfólio com os 12 princípios da animação como guia.</p>
+      <p>Também crio sites e aplicativos, e esse trabalho ajuda a financiar meus estudos e equipamentos.</p>
+      <div class="tools" aria-label="Ferramentas"><span>Krita</span><span>Blender</span><span>Toon Boom Harmony</span></div>
+    </div>
+  </section>
+</div>
+
+<footer id="contato">
+  <div class="wrap">
+    <h2>Vamos animar algo juntos?</h2>
+    <p><a class="btn" href="mailto:seuemail@exemplo.com">Enviar e-mail</a></p>
+  </div>
+</footer>
+</body>
+</html>
